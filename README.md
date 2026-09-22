@@ -11,8 +11,8 @@ A robust, high-performance standalone Windows desktop application for downloadin
 ## Key Features
 
 - **High-Quality Audio Extraction**: Extracts and encodes audio streams directly to 320kbps CBR MP3.
-- **Browser Session & Cookie Injection**: Automatically extracts Chrome browser session cookies (`--cookies-from-browser chrome`) to bypass login requirements, bot-checks, and age restrictions.
-- **Intelligent Bot Evasion**: Features client fallback mechanisms (iOS, Android, and Web Embedded API clients) to prevent HTTP 403 Forbidden errors.
+- **Flexible Cookie & Session Support**: Supports direct download (no cookies needed by default), exported `cookies.txt` files, and optional browser cookies (Chrome, Edge, Firefox, Brave) with automatic direct fallback if cookies fail or browsers are locked.
+- **Intelligent Bot & Lock Resilience**: Gracefully handles locked browser cookie databases or cookie session challenges without halting the download queue.
 - **Batch Processing**: Download single tracks or multiple URLs in a single queue.
 - **Thread-Safe Modern GUI**: Built with a sleek dark-themed interface, featuring real-time progress indicators, logging console, and emergency STOP control.
 - **Standalone Portable Executable**: Zero setup needed — runs immediately on Windows without requiring a Python runtime.
@@ -44,7 +44,7 @@ git clone https://github.com/hellohukam/Hukam-YT-MP3-Downloader.git
 cd Hukam-YT-MP3-Downloader
 
 # Install dependencies
-pip install yt-dlp pyinstaller
+pip install -r requirements.txt
 ```
 
 ### Run GUI
@@ -63,6 +63,16 @@ pyinstaller HukamYTDownloader.spec
 ```
 
 The resulting executable will be generated in the `dist/` directory.
+
+---
+
+## Changelog
+
+### v1.1.0 (Latest)
+- **Bug Fix**: Resolved `Could not copy Chrome cookie database` error when Chrome is active or locked on Windows.
+- **Configurable Cookies**: Added flexible cookie options: Direct download without cookies (default/recommended), local or custom `cookies.txt` files, and multiple browsers (Chrome, Edge, Firefox, Brave, Opera).
+- **Auto-Fallback Engine**: Automatically detects cookie database locks or YouTube session issues and seamlessly retries downloads directly without cookies, preventing queue termination.
+- **Extractor Optimization**: Improved audio stream selection for high-fidelity audio extraction (Opus to 320kbps MP3) without JS challenge errors.
 
 ---
 

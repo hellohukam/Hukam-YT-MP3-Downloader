@@ -4,3 +4,7 @@ releases/
 __pycache__/
 *.spec
 output/
+cookies.txt
+*cookie*.txt
+*.zip
+*.log
